@@ -1,0 +1,194 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="KOnClicker.App"
+             RequestedThemeVariant="Default">
+
+  <!-- ============ Material 3: цветовые токены (светлая и тёмная схемы) ============ -->
+  <Application.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.ThemeDictionaries>
+
+        <ResourceDictionary x:Key="Light">
+          <SolidColorBrush x:Key="M3Surface">#FFF8F8</SolidColorBrush>
+          <SolidColorBrush x:Key="M3SurfaceHover">#F1EAEA</SolidColorBrush>
+          <SolidColorBrush x:Key="M3SurfaceContainer">#F8EBED</SolidColorBrush>
+          <SolidColorBrush x:Key="M3SurfaceContainerHigh">#F2E5E7</SolidColorBrush>
+          <SolidColorBrush x:Key="M3OnSurface">#201A1B</SolidColorBrush>
+          <SolidColorBrush x:Key="M3OnSurfaceVariant">#514347</SolidColorBrush>
+          <SolidColorBrush x:Key="M3Outline">#847376</SolidColorBrush>
+          <SolidColorBrush x:Key="M3Primary">#8F4B66</SolidColorBrush>
+          <SolidColorBrush x:Key="M3PrimaryHover">#985972</SolidColorBrush>
+          <SolidColorBrush x:Key="M3PrimaryPressed">#9A5D75</SolidColorBrush>
+          <SolidColorBrush x:Key="M3OnPrimary">#FFFFFF</SolidColorBrush>
+          <SolidColorBrush x:Key="M3PrimaryContainer">#FFD8E7</SolidColorBrush>
+          <SolidColorBrush x:Key="M3OnPrimaryContainer">#3A0B21</SolidColorBrush>
+          <SolidColorBrush x:Key="M3SecondaryContainer">#FFD9E3</SolidColorBrush>
+          <SolidColorBrush x:Key="M3SecondaryContainerHover">#EEC9D3</SolidColorBrush>
+          <SolidColorBrush x:Key="M3SecondaryContainerPressed">#EAC5CF</SolidColorBrush>
+          <SolidColorBrush x:Key="M3OnSecondaryContainer">#2B151C</SolidColorBrush>
+          <SolidColorBrush x:Key="M3DisabledContainer">#E4DDDD</SolidColorBrush>
+          <SolidColorBrush x:Key="M3DisabledContent">#AAA4A4</SolidColorBrush>
+        </ResourceDictionary>
+
+        <ResourceDictionary x:Key="Dark">
+          <SolidColorBrush x:Key="M3Surface">#191113</SolidColorBrush>
+          <SolidColorBrush x:Key="M3SurfaceHover">#281F21</SolidColorBrush>
+          <SolidColorBrush x:Key="M3SurfaceContainer">#261D1F</SolidColorBrush>
+          <SolidColorBrush x:Key="M3SurfaceContainerHigh">#31282A</SolidColorBrush>
+          <SolidColorBrush x:Key="M3OnSurface">#EEDFE1</SolidColorBrush>
+          <SolidColorBrush x:Key="M3OnSurfaceVariant">#D5C2C6</SolidColorBrush>
+          <SolidColorBrush x:Key="M3Outline">#9E8C90</SolidColorBrush>
+          <SolidColorBrush x:Key="M3Primary">#F5B2CC</SolidColorBrush>
+          <SolidColorBrush x:Key="M3PrimaryHover">#E8A6C0</SolidColorBrush>
+          <SolidColorBrush x:Key="M3PrimaryPressed">#E5A3BD</SolidColorBrush>
+          <SolidColorBrush x:Key="M3OnPrimary">#571D38</SolidColorBrush>
+          <SolidColorBrush x:Key="M3PrimaryContainer">#72334F</SolidColorBrush>
+          <SolidColorBrush x:Key="M3OnPrimaryContainer">#FFD8E7</SolidColorBrush>
+          <SolidColorBrush x:Key="M3SecondaryContainer">#5A3F47</SolidColorBrush>
+          <SolidColorBrush x:Key="M3SecondaryContainerHover">#674B54</SolidColorBrush>
+          <SolidColorBrush x:Key="M3SecondaryContainerPressed">#6A4E57</SolidColorBrush>
+          <SolidColorBrush x:Key="M3OnSecondaryContainer">#FFD9E3</SolidColorBrush>
+          <SolidColorBrush x:Key="M3DisabledContainer">#332A2C</SolidColorBrush>
+          <SolidColorBrush x:Key="M3DisabledContent">#6A5F61</SolidColorBrush>
+        </ResourceDictionary>
+
+      </ResourceDictionary.ThemeDictionaries>
+    </ResourceDictionary>
+  </Application.Resources>
+
+  <Application.Styles>
+    <FluentTheme />
+
+    <!-- ============ Базовые поверхности и типографика ============ -->
+    <Style Selector="Window">
+      <Setter Property="Background" Value="{DynamicResource M3Surface}" />
+      <Setter Property="Foreground" Value="{DynamicResource M3OnSurface}" />
+    </Style>
+
+    <Style Selector="TextBlock.display">
+      <Setter Property="FontSize" Value="52" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+      <Setter Property="Foreground" Value="{DynamicResource M3Primary}" />
+      <Setter Property="HorizontalAlignment" Value="Center" />
+    </Style>
+    <Style Selector="TextBlock.headline">
+      <Setter Property="FontSize" Value="22" />
+      <Setter Property="Foreground" Value="{DynamicResource M3OnSurface}" />
+    </Style>
+    <Style Selector="TextBlock.title">
+      <Setter Property="FontSize" Value="16" />
+      <Setter Property="FontWeight" Value="Medium" />
+      <Setter Property="Foreground" Value="{DynamicResource M3OnSurface}" />
+    </Style>
+    <Style Selector="TextBlock.body">
+      <Setter Property="FontSize" Value="14" />
+      <Setter Property="Foreground" Value="{DynamicResource M3OnSurfaceVariant}" />
+    </Style>
+    <Style Selector="TextBlock.label">
+      <Setter Property="FontSize" Value="12" />
+      <Setter Property="FontWeight" Value="Medium" />
+      <Setter Property="Foreground" Value="{DynamicResource M3OnSurfaceVariant}" />
+    </Style>
+
+    <Style Selector="TextBlock.floater">
+      <Setter Property="FontSize" Value="28" />
+      <Setter Property="FontWeight" Value="Bold" />
+      <Setter Property="Foreground" Value="{DynamicResource M3Primary}" />
+    </Style>
+
+    <!-- ============ Карточки (shape: large 28dp / medium 16dp) ============ -->
+    <Style Selector="Border.card">
+      <Setter Property="Background" Value="{DynamicResource M3SurfaceContainer}" />
+      <Setter Property="CornerRadius" Value="28" />
+    </Style>
+    <Style Selector="Border.cardSmall">
+      <Setter Property="Background" Value="{DynamicResource M3SurfaceContainerHigh}" />
+      <Setter Property="CornerRadius" Value="16" />
+      <Setter Property="Padding" Value="16" />
+    </Style>
+
+    <!-- ============ Filled button ============ -->
+    <Style Selector="Button.filled, Button.tonal">
+      <Setter Property="MinHeight" Value="40" />
+      <Setter Property="Padding" Value="24,0" />
+      <Setter Property="FontSize" Value="14" />
+      <Setter Property="FontWeight" Value="Medium" />
+      <Setter Property="HorizontalContentAlignment" Value="Center" />
+      <Setter Property="VerticalContentAlignment" Value="Center" />
+      <Setter Property="Cursor" Value="Hand" />
+    </Style>
+
+    <Style Selector="Button.filled /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource M3Primary}" />
+      <Setter Property="Foreground" Value="{DynamicResource M3OnPrimary}" />
+      <Setter Property="CornerRadius" Value="20" />
+    </Style>
+    <Style Selector="Button.filled:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource M3PrimaryHover}" />
+      <Setter Property="Foreground" Value="{DynamicResource M3OnPrimary}" />
+    </Style>
+    <Style Selector="Button.filled:pressed /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource M3PrimaryPressed}" />
+      <Setter Property="Foreground" Value="{DynamicResource M3OnPrimary}" />
+    </Style>
+    <Style Selector="Button.filled:disabled /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource M3DisabledContainer}" />
+      <Setter Property="Foreground" Value="{DynamicResource M3DisabledContent}" />
+    </Style>
+
+    <!-- ============ Filled tonal button ============ -->
+    <Style Selector="Button.tonal /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource M3SecondaryContainer}" />
+      <Setter Property="Foreground" Value="{DynamicResource M3OnSecondaryContainer}" />
+      <Setter Property="CornerRadius" Value="20" />
+    </Style>
+    <Style Selector="Button.tonal:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource M3SecondaryContainerHover}" />
+      <Setter Property="Foreground" Value="{DynamicResource M3OnSecondaryContainer}" />
+    </Style>
+    <Style Selector="Button.tonal:pressed /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource M3SecondaryContainerPressed}" />
+      <Setter Property="Foreground" Value="{DynamicResource M3OnSecondaryContainer}" />
+    </Style>
+    <Style Selector="Button.tonal:disabled /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource M3DisabledContainer}" />
+      <Setter Property="Foreground" Value="{DynamicResource M3DisabledContent}" />
+    </Style>
+
+    <!-- ============ Filter chip (ToggleButton) ============ -->
+    <Style Selector="ToggleButton.chip">
+      <Setter Property="MinHeight" Value="32" />
+      <Setter Property="Padding" Value="16,0" />
+      <Setter Property="Margin" Value="4" />
+      <Setter Property="FontSize" Value="14" />
+      <Setter Property="FontWeight" Value="Medium" />
+      <Setter Property="HorizontalContentAlignment" Value="Center" />
+      <Setter Property="VerticalContentAlignment" Value="Center" />
+      <Setter Property="Cursor" Value="Hand" />
+    </Style>
+    <Style Selector="ToggleButton.chip /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="Foreground" Value="{DynamicResource M3OnSurfaceVariant}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource M3Outline}" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="CornerRadius" Value="8" />
+    </Style>
+    <Style Selector="ToggleButton.chip:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource M3SurfaceHover}" />
+      <Setter Property="Foreground" Value="{DynamicResource M3OnSurfaceVariant}" />
+    </Style>
+    <Style Selector="ToggleButton.chip:checked /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource M3SecondaryContainer}" />
+      <Setter Property="Foreground" Value="{DynamicResource M3OnSecondaryContainer}" />
+      <Setter Property="BorderThickness" Value="0" />
+    </Style>
+    <Style Selector="ToggleButton.chip:checked:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource M3SecondaryContainerHover}" />
+      <Setter Property="Foreground" Value="{DynamicResource M3OnSecondaryContainer}" />
+    </Style>
+    <Style Selector="ToggleButton.chip:checked:pressed /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource M3SecondaryContainerPressed}" />
+      <Setter Property="Foreground" Value="{DynamicResource M3OnSecondaryContainer}" />
+    </Style>
+  </Application.Styles>
+</Application>

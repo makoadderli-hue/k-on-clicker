@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="11.2.3" />
+    <PackageReference Include="Avalonia.Desktop" Version="11.2.3" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="11.2.3" />
+    <!-- Звук: miniaudio, есть нативные библиотеки для win-arm64 и linux-arm64 -->
+    <PackageReference Include="JAJ.Packages.MiniAudioEx" Version="4.0.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Скины и звуки копируются рядом с программой -->
+    <None Update="Skins\**\*" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="Sounds\**\*" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>
