@@ -1,0 +1,68 @@
+name: Build
+
+on:
+  push:
+    branches: [ "main" ]
+    tags: [ "v*" ]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        rid: [ win-x64, win-arm64, linux-x64, linux-arm64 ]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Find project
+        run: |
+          PROJECT=$(find . -name KOnClicker.csproj | head -n 1)
+          echo "Project: $PROJECT"
+          echo "PROJECT=$PROJECT" >> "$GITHUB_ENV"
+
+      - name: Publish ${{ matrix.rid }}
+        run: >
+          dotnet publish "$PROJECT" -c Release -r ${{ matrix.rid }}
+          --self-contained -o publish/${{ matrix.rid }}
+
+      - name: Package
+        run: |
+          cd publish/${{ matrix.rid }}
+          if [[ "${{ matrix.rid }}" == win-* ]]; then
+            zip -r "../../KOnClicker-${{ matrix.rid }}.zip" .
+          else
+            chmod +x KOnClicker
+            tar -czf "../../KOnClicker-${{ matrix.rid }}.tar.gz" .
+          fi
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: KOnClicker-${{ matrix.rid }}
+          path: |
+            KOnClicker-${{ matrix.rid }}.zip
+            KOnClicker-${{ matrix.rid }}.tar.gz
+          if-no-files-found: error
+
+  release:
+    # Релиз создаётся автоматически при пуше тега, например v1.0.0
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: dist/*
